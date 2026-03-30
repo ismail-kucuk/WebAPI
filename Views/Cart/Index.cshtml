@@ -1,0 +1,159 @@
+@model List<MyWebApp.Models.CartItem>
+@using System.Globalization
+
+@{
+    ViewBag.Title = "Sepetim";
+    var total = Model.Sum(x => x.Product.Price * x.Quantity);
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/cartindex.css" />
+}
+<div class="d-flex flex-column min-vh-100">
+    <main class="flex-grow-1 container py-4">
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger text-center">@TempData["Error"]</div>
+        }
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success text-center">@TempData["Success"]</div>
+        }
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-warning text-center">Sepetiniz şu anda boş.</div>
+        }
+        else
+        {
+            <div class="cart-card shadow">
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    <input type="hidden" name="CartItems[@i].ProductId" value="@Model[i].Product.Id" />
+                    <div class="row align-items-center mb-2 pb-1">
+                        <div class="col-auto">
+                            <img src="@Model[i].Product.ImageUrl" class="cart-img" alt="@Model[i].Product.Name" />
+                        </div>
+
+                        <div class="col product-info">
+                            <p class="product-name">@Model[i].Product.Name</p>
+                            <p class="product-desc">@Model[i].Product.Description</p>
+                        </div>
+
+                        <div class="col-auto quantity-col">
+                            <div class="d-flex align-items-center">
+
+                                @if (Model[i].Quantity == 1)
+                                {
+                                    <!-- Quantity = 1: Solda çöp kutusu -->
+                                    <form asp-controller="Cart" asp-action="RemoveFromCart" method="post" class="me-2 mb-0">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="productId" value="@Model[i].Product.Id" />
+                                        <button type="submit" class="btn btn-sm btn-danger">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <!-- Quantity > 1: Solda eksi butonu -->
+                                    <button type="button" class="btn quantity-btn quantity-decrease"
+                                        data-product-id="@Model[i].Product.Id">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                }
+
+                                <input type="number" name="CartItems[@i].Quantity" value="@Model[i].Quantity"
+                                    class="quantity-field mx-2" min="1" data-product-id="@Model[i].Product.Id" readonly />
+
+                                <!-- Artı butonu her zaman burada -->
+                                <button type="button" class="btn quantity-btn quantity-increase"
+                                    data-product-id="@Model[i].Product.Id">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+
+                                @if (Model[i].Quantity > 1)
+                                {
+                                    <!-- Quantity > 1: Sağda çöp kutusu -->
+                                    <form asp-controller="Cart" asp-action="RemoveFromCart" method="post" class="ms-2 mb-0">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="productId" value="@Model[i].Product.Id" />
+                                        <button type="submit" class="btn btn-sm btn-danger">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    </form>
+                                }
+
+                            </div>
+
+                        </div>
+                    </div>
+                }
+
+                <form method="post" action="@Url.Action("Checkout", "Cart")">
+                    @Html.AntiForgeryToken()
+                    <div class="row mt-4">
+                        <div class="col-md-12 text-end">
+                            <div class="grand-total ">
+                                Genel Toplam: @total.ToString("C2", CultureInfo.GetCultureInfo("tr-TR"))
+                            </div>
+                            <button type="submit" class="btn btn-success mt-3 btn-checkout">Alışverişi Tamamla</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        }
+    </main>
+
+
+</div>
+
+
+
+<script>
+    document.querySelectorAll('.quantity-increase').forEach(button => {
+        button.addEventListener('click', () => {
+            const productId = button.dataset.productId;
+            const input = document.querySelector(`input[data-product-id="${productId}"]`);
+            let quantity = parseInt(input.value);
+            if (!isNaN(quantity)) {
+                input.value = quantity + 1;
+                updateCartItem(productId, quantity + 1);
+            }
+        });
+    });
+
+    document.querySelectorAll('.quantity-decrease').forEach(button => {
+        button.addEventListener('click', () => {
+            const productId = button.dataset.productId;
+            const input = document.querySelector(`input[data-product-id="${productId}"]`);
+            let quantity = parseInt(input.value);
+            if (!isNaN(quantity) && quantity > 1) {
+                input.value = quantity - 1;
+                updateCartItem(productId, quantity - 1);
+            }
+        });
+    });
+
+    function updateCartItem(productId, quantity) {
+        const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+        fetch('/Cart/UpdateCartItemQuantity', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'RequestVerificationToken': token
+            },
+            body: `productId=${productId}&quantity=${quantity}`
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    location.reload();
+                } else {
+                    alert(data.message);
+                }
+            });
+    }
+</script>

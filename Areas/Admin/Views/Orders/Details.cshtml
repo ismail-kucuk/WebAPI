@@ -1,0 +1,52 @@
+@model MyWebApp.Models.Order
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<MyWebApp.Models.User> UserManager
+@using System.Globalization
+
+@{
+    var user = await UserManager.GetUserAsync(User);
+    var isAdmin = await UserManager.IsInRoleAsync(user, "Admin");
+}
+
+@if (isAdmin)
+{
+    <h2>Sipariş Detayı - @Model.Id</h2>
+
+    <div class="card bg-dark text-white mb-4 p-3">
+        <p><strong>Müşteri:</strong> @Model.User?.UserName </p>
+        <p><strong>Sipariş Tarihi:</strong> @Model.OrderDate.ToString("dd.MM.yyyy HH:mm")</p>
+        <p><strong>Durum:</strong> @Model.Status</p>
+        <p><strong>Toplam Tutar:</strong> @Model.TotalAmount.ToString("C2", CultureInfo.GetCultureInfo("tr-TR"))</p>
+    </div>
+
+    <h4>Ürünler</h4>
+    <table class="table table-bordered table-striped table-hover text-white align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Ürün Adı</th>
+                <th>Adet</th>
+                <th>Birim Fiyat</th>
+                <th>Ara Toplam</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.OrderItems)
+            {
+                <tr>
+                    <td>@item.Product?.Name </td>
+                    <td>@item.Quantity</td>
+                    <td>@item.UnitPrice.ToString("C2", CultureInfo.GetCultureInfo("tr-TR"))</td>
+                    <td>@((item.Quantity * item.UnitPrice).ToString("C2", CultureInfo.GetCultureInfo("tr-TR")))</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a asp-action="Index" class="btn btn-secondary mt-3">Geri Dön</a>
+}
+else
+{
+    <div class="alert alert-danger mt-4" role="alert">
+        Bu sayfayı görüntülemeye yetkiniz yok.
+    </div>
+}

@@ -1,0 +1,31 @@
+@model IEnumerable<MyWebApp.Models.Product>
+
+@{
+    ViewData["Title"] = "Ürünler";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Ürün Adı</th>
+            <th>Açıklama</th>
+            <th>Fiyat</th>
+            <th>Stok</th>
+            <th>Resim</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model)
+        {
+            <tr>
+                <td>@product.Name</td>
+                <td>@product.Description</td>
+                <td>@product.Price</td>
+                <td>@product.Stock</td>
+                <td><img src="@product.ImageUrl" width="50" height="50" alt="Ürün Resmi" /></td>
+            </tr>
+        }
+    </tbody>
+</table>

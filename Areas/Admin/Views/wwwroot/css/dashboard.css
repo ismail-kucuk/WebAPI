@@ -1,0 +1,80 @@
+/* Genel font ve responsive ayarları */
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 60px;
+    background-color: #f8f9fa;
+    color: #121212;
+}
+
+/* Dashboard kartları */
+.dashboard-card {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Sidebar stilleri */
+.sidebar-toggle {
+    display: none;
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1051;
+    background: #212529;
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    font-size: 1.25rem;
+    border-radius: 6px;
+}
+
+#mobileSidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 240px;
+    background-color: #212529;
+    color: white;
+    z-index: 1050;
+    padding: 1rem;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+}
+
+#mobileSidebar.show {
+    transform: translateX(0);
+}
+
+#mobileSidebar .close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    position: absolute;
+    top: 10px;
+    right: 12px;
+}
+
+/* Mobilde sidebar butonu göster */
+@media (max-width: 768px) {
+    .body{
+        background-color: #f8f9fa;
+    }
+    .sidebar-toggle {
+        display: block;
+    }
+}

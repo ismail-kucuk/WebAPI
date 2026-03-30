@@ -1,0 +1,75 @@
+@model MyWebApp.Models.Order
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Sipariş Detayı";
+}
+@{
+    var statusClass = Model.Status.ToLower() switch
+    {
+        "onaylandı" => "bg-success text-white",
+        "hazırlanıyor" => "bg-warning text-dark",
+        "iptal" => "bg-danger text-white",
+        _ => "bg-secondary text-white"
+    };
+}
+<style>
+    .product-thumb {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 6px;
+        margin-right: 12px;
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="card shadow-sm mb-4">
+        <div class="card-header d-flex justify-content-between">
+            <div>
+                <h5>Sipariş No: @Model.Id</h5>
+                <small class="text-muted">Sipariş Oluşturulma Tarihi: @Model.OrderDate.ToString("f", new
+                                        CultureInfo("tr-TR"))</small>
+            </div>
+            <span class="badge rounded-pill @statusClass align-self-center">@Model.Status</span>
+        </div>
+
+        <div class="card-body">
+            <h6 class="mb-3">Teslimat Bilgileri</h6>
+            <p>
+                <strong>@Model.DeliveryAddress.FullName</strong><br />
+                @Model.DeliveryAddress.Street, @Model.DeliveryAddress.District - @Model.DeliveryAddress.City<br />
+                <small>Telefon: @Model.DeliveryAddress.PhoneNumber</small>
+            </p>
+
+            <hr />
+
+            <h6 class="mb-3">Ürünler</h6>
+            @foreach (var item in Model.OrderItems)
+            {
+                <div class="d-flex justify-content-between mb-3 align-items-center">
+                    <div class="d-flex align-items-center">
+                        <img src="@item.Product.ImageUrl" alt="@item.Product.Name" class="product-thumb" />
+                        <div>
+                            <strong>@item.Product.Name</strong>
+                            <span class="text-muted">x @item.Quantity</span>
+                        </div>
+                    </div>
+                    <div>
+                        @((item.UnitPrice * item.Quantity).ToString("C2", new CultureInfo("tr-TR")))
+                    </div>
+                </div>
+            }
+
+            <hr />
+            <div class="d-flex justify-content-between fw-bold">
+                <span>Toplam Tutar</span>
+                <span>@Model.TotalAmount.ToString("C2", new CultureInfo("tr-TR"))</span>
+            </div>
+        </div>
+
+        <div class="card-footer text-end">
+            <a href="/Orders" class="btn btn-sm btn-outline-secondary">← Siparişlerime Dön</a>
+        </div>
+    </div>
+</div>

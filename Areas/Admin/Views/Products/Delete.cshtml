@@ -1,0 +1,27 @@
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<MyWebApp.Models.User> UserManager
+
+@model MyWebApp.Models.Product
+
+@{
+    var user = await UserManager.GetUserAsync(User);
+    var isAdmin = user != null && await UserManager.IsInRoleAsync(user, "Admin");
+}
+
+@if (!isAdmin)
+{
+    <div class="alert alert-danger mt-4">
+        Bu sayfayı görüntüleme yetkiniz yok.
+    </div>
+}
+else
+{
+    <h2>Silme Onayı</h2>
+    <p>“@Model.Name” adlı ürünü silmek istediğinizden emin misiniz?</p>
+
+    <form asp-action="DeleteConfirmed" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Evet, Sil</button>
+        <a asp-action="Index" class="btn btn-secondary">İptal</a>
+    </form>
+}

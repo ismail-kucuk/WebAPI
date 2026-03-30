@@ -1,0 +1,85 @@
+@model List<MyWebApp.Models.ContactMessage>
+@inject MyWebApp.Services.IEmailSender EmailSender
+
+<h2>İletişime Geçenler</h2>
+
+@if (ViewBag.Success != null)
+{
+    <div class="alert alert-success">@ViewBag.Success</div>
+}
+
+@if (Model != null && Model.Any())
+{
+    <div class="d-flex flex-column gap-3">
+        @foreach (var item in Model)
+        {
+            <div class="card p-3 shadow-sm d-flex flex-row align-items-start justify-content-between">
+                <div style="flex: 1">
+                    @if (item.IsReplied)
+                    {
+                        <span class="badge bg-success mb-2">✅ Cevaplandı</span>
+                    }
+                    <h5 class="mb-1">@item.Name</h5>
+                    <p class="mb-1"><strong>Email:</strong> @item.Email</p>
+                    <p class="mb-1"><strong>Sipariş No:</strong> @item.OrderNumber</p>
+                    <p class="mb-1"><strong>Konu:</strong> @item.Subject</p>
+                    <p class="mb-0"><strong>Mesaj:</strong> @item.Message</p>
+                </div>
+                <div class="text-end ms-3 d-flex flex-column align-items-end">
+                    <span class="text-muted">@item.CreatedAt?.ToString("dd.MM.yyyy HH:mm")</span>
+
+                    <!-- Yanıtla Butonu -->
+                    <button class="btn btn-sm btn-outline-primary mt-2" data-bs-toggle="modal"
+                        data-bs-target="#replyModal-@item.Id">
+                        Yanıtla
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal: Yanıtla -->
+            <div class="modal fade" id="replyModal-@item.Id" tabindex="-1" aria-labelledby="replyModalLabel-@item.Id"
+                aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+                    <div class="modal-content">
+                        <form method="post" asp-action="Reply" asp-controller="DContact" asp-area="Admin">
+                            <input type="hidden" name="MessageId" value="@item.Id" />
+                            <div class="modal-header bg-primary text-white">
+                                <h5 class="modal-title" id="replyModalLabel-@item.Id">
+                                    @item.Email adresine yanıtla
+                                </h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                                    aria-label="Kapat"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Alıcı E-Posta</label>
+                                    <input type="email" class="form-control" name="ToEmail" value="@item.Email" readonly />
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Konu</label>
+                                    <input type="text" class="form-control" name="Subject"
+                                        value="Destek Talebinize Yanıt Verildi – @item.Subject" required />
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Yanıt Mesajı</label>
+                                    <textarea name="Body" class="form-control" rows="7" placeholder="Yanıtınızı buraya yazın..."
+                                required></textarea>
+                                </div>
+                            </div>
+                            <div class="modal-footer bg-light">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Vazgeç</button>
+                                <button type="submit" class="btn btn-success">
+                                    <i class="bi bi-send-fill me-1"></i> Yanıtı Gönder
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p>Henüz iletişim formu doldurulmamış.</p>
+}

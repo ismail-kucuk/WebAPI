@@ -1,0 +1,40 @@
+@model List<MyWebApp.Models.ContactMessage>
+
+<h2>Destek Talepleriniz</h2>
+<a asp-action="Add" class="btn btn-success mb-3">
+    <i class="bi bi-plus-circle"></i> Yeni Ticket Oluştur
+</a>
+
+@if (Model != null && Model.Any())
+{
+    <div class="d-flex flex-column gap-3">
+        @foreach (var item in Model)
+        {
+            <div class="card p-3 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="mb-0">@item.Subject</h5>
+                    @if (item.IsReplied)
+                    {
+                        <span class="badge bg-success d-flex align-items-center">
+                            <i class="bi bi-check-circle me-1"></i> Yanıtlandı
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark d-flex align-items-center">
+                            <i class="bi bi-clock me-1"></i> Gönderildi
+                        </span>
+                    }
+                </div>
+
+                <p class="mb-1"><strong>Sipariş No:</strong> @item.OrderNumber</p>
+                <p class="mb-1"><strong>Mesajınız:</strong> @item.Message</p>
+                <p class="text-muted mb-0"><i class="bi bi-calendar-date me-1"></i> @item.CreatedAt?.ToString("dd.MM.yyyy HH:mm")</p>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-info">Henüz destek talebi oluşturmadınız.</div>
+}

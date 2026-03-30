@@ -1,0 +1,144 @@
+﻿<div class="full-width-banner">
+    <img src="~/images/banner.png" alt="Banner">
+
+</div>
+<section class="product1-section">
+    <a asp-controller="Home" asp-action="Product" asp-route-category="Sos" class="product1-card-link">
+        <div class="product1-card">
+            <img src="~/images/catalog1.png" alt=" Soslar" />
+            <div class="product1-title"> Soslar</div>
+        </div>
+    </a>
+
+    <a asp-controller="Home" asp-action="Product" asp-route-category="Baharat" class="product1-card-link">
+        <div class="product1-card">
+            <img src="~/images/catalog2.png" alt=" Baharatlar">
+            <div class="product1-title"> Baharatlar</div>
+        </div>
+    </a>
+</section>
+@model List<MyWebApp.Models.Product>
+<div class="product-grid">
+    @foreach (var product in Model)
+    {
+        <div class="product-card">
+            <a href="/Home/ProductDetail/@product.Id" class="product-card-link">
+                <div class="product-media">
+                    <img src="@product.ImageUrl" alt="@product.Name" class="product-image" />
+
+                    @if (!string.IsNullOrEmpty(product.VideoUrl))
+                    {
+                        <video class="product-video" muted loop playsinline preload="metadata">
+                            <source src="@Url.Content(product.VideoUrl)" type="video/mp4" />
+                            Tarayıcınız video öğesini desteklemiyor.
+                        </video>
+                    }
+                </div>
+            </a>
+
+            <h3 class="product-name">@product.Name</h3>
+
+            @if (product.Stock == 0)
+            {
+                <button class="btn btn-danger out-of-stock-button" disabled>Stokta Yok</button>
+            }
+            else
+            {
+                <div class="product-bottom">
+                    <form asp-controller="Cart" asp-action="AddToCart" method="post" class="d-inline-block">
+                        <input type="hidden" name="productId" value="@product.Id" />
+                        <button class="btn btn-primary d-flex justify-content-between align-items-center gap-2">
+                            <span>@product.Price ₺</span>
+                            <i class="bi bi-cart-plus"></i>
+                        </button>
+                    </form>
+                </div>
+            }
+        </div>
+    }
+</div>
+<div class="container mt-5">
+    <div class="row text-center">
+        <div class="col-md-3 mb-4">
+            <div class="p-4 h-100" style="border: 1px solid #b22222; border-radius: 10px;">
+                <h5 class="fw-bold text-black">Sadelik, En Güçlü İfadelerden Biri.</h5>
+                <p class="mb-0 text-black">
+                    Fersque tasarımları, gösterişli değil özlüdür. İçindeki tat gibi, dışındaki çizgiler de şıklığın
+                    sessiz halidir.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="p-4 h-100" style="border: 1px solid #b22222; border-radius: 10px;">
+                <h5 class="fw-bold text-black">Karakter Katan Tatlar</h5>
+                <p class="mb-0 text-black">
+                    Fersque; damakla düşünenler için tasarlanmış bir marka. Yemek bir kültürdür; soslarımız bu deneyimin
+                    merkezinde yer almak için var.
+                    Biz formüller değil, karakter üretiriz.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="p-4 h-100" style="border: 1px solid #b22222; border-radius: 10px;">
+                <h5 class="fw-bold text-black">Kalite, Her Aşamada</h5>
+                <p class="mb-0 text-black">
+                    Her şişe, düşük hacimli ve kontrollü üretim sürecinden geçer. Tüm adımlar hijyen protokolleri ve
+                    duyusal kalite testleriyle izlenir.
+                    Hedefimiz nicelik değil, tutarlılıkla sürdürülen niteliktir.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="p-4 h-100" style="border: 1px solid #b22222; border-radius: 10px;">
+                <h5 class="fw-bold text-black">İmza Tadın Hazır</h5>
+                <p class="mb-0 text-black">
+                    Lezzet oranları, aylar süren denemelerle mükemmelleştirilir. Her kavanoz, uzun süren bir emeğin
+                    sonucudur.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="body-img">
+    <img src="~/images/body.png" class="w-100" style="display: block;" alt="Banner">
+</div>
+<div class="kargo-img">
+    <img src="~/images/kargo.png" alt="Banner">
+    <a href="/Contact" class="contact-button">İletişime Geç</a>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll('.product-media').forEach(media => {
+            const video = media.querySelector('video');
+            if (!video) return;
+
+            let touchTimer;
+
+            // Masaüstü: Hover ile oynatma
+            media.addEventListener('mouseenter', () => {
+                if (window.innerWidth > 768) {
+                    video.play();
+                }
+            });
+
+            media.addEventListener('mouseleave', () => {
+                if (window.innerWidth > 768) {
+                    video.pause();
+                    video.currentTime = 0;
+                }
+            });
+
+            // Mobil: Uzun basıldığında oynat, bırakıldığında durdur
+            media.addEventListener('touchstart', (e) => {
+                if (window.innerWidth <= 768) {
+                    touchTimer = setTimeout(() => {
+                        video.play();
+                    }, 300); // 0.5 saniyelik uzun basış
+                }
+            });
+            media.addEventListener('touchmove', () => {
+                clearTimeout(touchTimer);
+            });
+        });
+    });
+</script>

@@ -1,0 +1,145 @@
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<MyWebApp.Models.User> UserManager
+
+@model MyWebApp.Models.Product
+
+@{
+    var user = await UserManager.GetUserAsync(User);
+    var isAdmin = user != null && await UserManager.IsInRoleAsync(user, "Admin");
+}
+
+@if (!isAdmin)
+{
+    <div class="alert alert-danger mt-4">
+        Bu sayfayı görüntüleme yetkiniz yok.
+    </div>
+}
+else
+{
+    <h2>Yeni Ürün Ekle</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <form asp-action="Add" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Ürün Adı</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Product_Content" class="form-label">Ürün İçeriği</label>
+            <textarea asp-for="Product_Content" class="form-control"></textarea>
+            <span asp-validation-for="Product_Content" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Usage" class="form-label">Kullanım Alanı</label>
+            <textarea asp-for="Usage" class="form-control"></textarea>
+            <span asp-validation-for="Usage" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Açıklama</label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Weight" class="form-label">Ürün Gramajı</label>
+            <input asp-for="Weight" class="form-control" />
+            <span asp-validation-for="Weight" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Price" class="form-label">Fiyat</label>
+            <input asp-for="Price" class="form-control" />
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Stock" class="form-label">Stok</label>
+            <input asp-for="Stock" class="form-control" />
+            <span asp-validation-for="Stock" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Category">Kategori</label>
+            <select asp-for="Category" class="form-control">
+                <option value="">Kategori Seçin</option>
+                <option value="Sos">Sos</option>
+                <option value="Baharat">Baharat</option>
+            </select>
+            <span asp-validation-for="Category" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Ürün Resmi</label>
+            <input type="file" name="ImageFile" class="form-control" />
+            <img id="imagePreview" style="max-width: 100%; margin-top: 15px; display: none;" />
+        </div>
+
+        <div class="mb-3">
+            <label for="VideoFile" class="form-label">Video Seç</label>
+            <input type="file" name="VideoFile" accept="video/mp4" class="form-control" required />
+        </div>
+
+        <input type="hidden" name="CroppedImageBase64" />
+
+        <button type="submit" class="btn btn-success mt-3">Ürünü Ekle</button>
+    </form>
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet" />
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
+        <script>
+            let cropper;
+            const fileInput = document.querySelector('input[name="ImageFile"]');
+            const imagePreview = document.getElementById('imagePreview');
+            const hiddenInput = document.querySelector('input[name="CroppedImageBase64"]');
+
+            fileInput.addEventListener('change', function (e) {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+
+                reader.onload = () => {
+                    imagePreview.src = reader.result;
+                    imagePreview.style.display = 'block';
+
+                    if (cropper) cropper.destroy();
+
+                    cropper = new Cropper(imagePreview, {
+                        aspectRatio: 1,
+                        viewMode: 1,
+                        autoCropArea: 1,
+                    });
+                };
+
+                if (file) {
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            document.querySelector('form').addEventListener('submit', function (e) {
+                if (cropper) {
+                    const canvas = cropper.getCroppedCanvas({ width: 500, height: 500 });
+                    hiddenInput.value = canvas.toDataURL('image/jpeg');
+                }
+            });
+        </script>
+    }
+}

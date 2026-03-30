@@ -1,0 +1,585 @@
+{
+  "Files": [
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/obj/Release/net8.0/scopedcss/projectbundle/MyWebApp.bundle.scp.css",
+      "PackagePath": "staticwebassets/MyWebApp.bundle.scp.css"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/css/cartindex.css",
+      "PackagePath": "staticwebassets/css/cartindex.css"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/css/checkout.css",
+      "PackagePath": "staticwebassets/css/checkout.css"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/css/privacy.css",
+      "PackagePath": "staticwebassets/css/privacy.css"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/css/product-detail.css",
+      "PackagePath": "staticwebassets/css/product-detail.css"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/css/site.css",
+      "PackagePath": "staticwebassets/css/site.css"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/favicon.ico",
+      "PackagePath": "staticwebassets/favicon.ico"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/images/banner.png",
+      "PackagePath": "staticwebassets/images/banner.png"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/images/body.png",
+      "PackagePath": "staticwebassets/images/body.png"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/images/catalog1.png",
+      "PackagePath": "staticwebassets/images/catalog1.png"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/images/catalog2.png",
+      "PackagePath": "staticwebassets/images/catalog2.png"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/images/favicon.ico",
+      "PackagePath": "staticwebassets/images/favicon.ico"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/images/kargo.png",
+      "PackagePath": "staticwebassets/images/kargo.png"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/images/logo.png",
+      "PackagePath": "staticwebassets/images/logo.png"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/images/sos.png",
+      "PackagePath": "staticwebassets/images/sos.png"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/js/site.js",
+      "PackagePath": "staticwebassets/js/site.js"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/LICENSE",
+      "PackagePath": "staticwebassets/lib/bootstrap"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.css"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.css.map"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.min.css"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.min.css.map"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.rtl.css"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.rtl.css.map"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css.map"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.css"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.css.map"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.min.css"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.min.css.map"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.rtl.css.map"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css.map"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.css"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.css.map"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.min.css"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.min.css.map"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.rtl.css.map"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css.map"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.css"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.css.map"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.min.css"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.min.css.map"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.rtl.css"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.rtl.css.map"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.min.css",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.rtl.min.css"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/css/bootstrap.rtl.min.css.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/css/bootstrap.rtl.min.css.map"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.js",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.bundle.js"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.js.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.bundle.js.map"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.bundle.min.js"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.js",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.esm.js"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.js.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.esm.js.map"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.min.js",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.esm.min.js"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/js/bootstrap.esm.min.js.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.esm.min.js.map"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/js/bootstrap.js",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.js"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/js/bootstrap.js.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.js.map"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/js/bootstrap.min.js",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.min.js"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/bootstrap/dist/js/bootstrap.min.js.map",
+      "PackagePath": "staticwebassets/lib/bootstrap/dist/js/bootstrap.min.js.map"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/jquery-validation-unobtrusive/LICENSE.txt",
+      "PackagePath": "staticwebassets/lib/jquery-validation-unobtrusive/LICENSE.txt"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js",
+      "PackagePath": "staticwebassets/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js",
+      "PackagePath": "staticwebassets/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/jquery-validation/LICENSE.md",
+      "PackagePath": "staticwebassets/lib/jquery-validation/LICENSE.md"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/jquery-validation/dist/additional-methods.js",
+      "PackagePath": "staticwebassets/lib/jquery-validation/dist/additional-methods.js"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/jquery-validation/dist/additional-methods.min.js",
+      "PackagePath": "staticwebassets/lib/jquery-validation/dist/additional-methods.min.js"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/jquery-validation/dist/jquery.validate.js",
+      "PackagePath": "staticwebassets/lib/jquery-validation/dist/jquery.validate.js"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/jquery-validation/dist/jquery.validate.min.js",
+      "PackagePath": "staticwebassets/lib/jquery-validation/dist/jquery.validate.min.js"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/jquery/LICENSE.txt",
+      "PackagePath": "staticwebassets/lib/jquery/LICENSE.txt"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/jquery/dist/jquery.js",
+      "PackagePath": "staticwebassets/lib/jquery/dist/jquery.js"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/jquery/dist/jquery.min.js",
+      "PackagePath": "staticwebassets/lib/jquery/dist/jquery.min.js"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/lib/jquery/dist/jquery.min.map",
+      "PackagePath": "staticwebassets/lib/jquery/dist/jquery.min.map"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/011d8772-4012-4c4a-a7e0-1b95e485eb34.png",
+      "PackagePath": "staticwebassets/uploads/products/011d8772-4012-4c4a-a7e0-1b95e485eb34.png"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/02f15fc5-7c03-4c0b-9649-3a6f9d55b315.jpg",
+      "PackagePath": "staticwebassets/uploads/products/02f15fc5-7c03-4c0b-9649-3a6f9d55b315.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/039abff6-f631-477d-bc10-8bc49a47709f.jpg",
+      "PackagePath": "staticwebassets/uploads/products/039abff6-f631-477d-bc10-8bc49a47709f.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/09ee55f9-ddc4-4dbd-9c4c-2f4be9b5b765.jpg",
+      "PackagePath": "staticwebassets/uploads/products/09ee55f9-ddc4-4dbd-9c4c-2f4be9b5b765.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/0e3eab31-876b-4a56-88ab-9b6eaefef240.jpg",
+      "PackagePath": "staticwebassets/uploads/products/0e3eab31-876b-4a56-88ab-9b6eaefef240.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/1caf7d36-1af2-4ec2-8162-96dd031bc722.jpg",
+      "PackagePath": "staticwebassets/uploads/products/1caf7d36-1af2-4ec2-8162-96dd031bc722.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/1d48d9b5-8329-4597-86a6-3d074a498ccb.jpg",
+      "PackagePath": "staticwebassets/uploads/products/1d48d9b5-8329-4597-86a6-3d074a498ccb.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/22700a4d-afbc-4122-849c-4d3494430432.jpg",
+      "PackagePath": "staticwebassets/uploads/products/22700a4d-afbc-4122-849c-4d3494430432.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/28619646-735f-442b-b4c4-70e674f7002c.JPG",
+      "PackagePath": "staticwebassets/uploads/products/28619646-735f-442b-b4c4-70e674f7002c.JPG"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/3589eb5a-15e7-4a86-b90d-6440b707893d.jpg",
+      "PackagePath": "staticwebassets/uploads/products/3589eb5a-15e7-4a86-b90d-6440b707893d.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/3caf13f2-8276-4a5b-b900-99fe17280f35.jpg",
+      "PackagePath": "staticwebassets/uploads/products/3caf13f2-8276-4a5b-b900-99fe17280f35.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/3cc78916-a6e1-4de1-897c-2d9c3b71632e.jpg",
+      "PackagePath": "staticwebassets/uploads/products/3cc78916-a6e1-4de1-897c-2d9c3b71632e.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/3e44514a-dbf3-4c62-b1b9-9d90363d750b.jpg",
+      "PackagePath": "staticwebassets/uploads/products/3e44514a-dbf3-4c62-b1b9-9d90363d750b.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/3e7cfc12-0ff0-4851-a753-c2675fb6d6c6.jpg",
+      "PackagePath": "staticwebassets/uploads/products/3e7cfc12-0ff0-4851-a753-c2675fb6d6c6.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/40b622bc-23d9-47d3-931a-a8620a26cf67.jpg",
+      "PackagePath": "staticwebassets/uploads/products/40b622bc-23d9-47d3-931a-a8620a26cf67.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/42998941-c9b6-42a8-9d86-c19ed6fe4e5a.jpg",
+      "PackagePath": "staticwebassets/uploads/products/42998941-c9b6-42a8-9d86-c19ed6fe4e5a.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/4595bee1-5dd9-40ef-9f0e-d06cc1fca813.jpg",
+      "PackagePath": "staticwebassets/uploads/products/4595bee1-5dd9-40ef-9f0e-d06cc1fca813.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/4906edaa-ccc4-40ff-87d2-e3defe567c92.jpg",
+      "PackagePath": "staticwebassets/uploads/products/4906edaa-ccc4-40ff-87d2-e3defe567c92.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/4b58125f-182b-48a6-8b68-39d3f727b54e.jpg",
+      "PackagePath": "staticwebassets/uploads/products/4b58125f-182b-48a6-8b68-39d3f727b54e.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/4b9c9ee8-6a5a-402e-89b9-635319f4b4f0.jpg",
+      "PackagePath": "staticwebassets/uploads/products/4b9c9ee8-6a5a-402e-89b9-635319f4b4f0.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/5fbd0f8f-4944-4f89-ba9a-f02fe19b484e.jpg",
+      "PackagePath": "staticwebassets/uploads/products/5fbd0f8f-4944-4f89-ba9a-f02fe19b484e.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/619561fc-aad7-487d-b7d3-456e1582cd04.jpg",
+      "PackagePath": "staticwebassets/uploads/products/619561fc-aad7-487d-b7d3-456e1582cd04.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/67da26e2-75ba-4b2d-a9c3-8d299497abbe.jpg",
+      "PackagePath": "staticwebassets/uploads/products/67da26e2-75ba-4b2d-a9c3-8d299497abbe.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/681c49d8-b49a-4ec4-b938-9c7b617aee7e.jpg",
+      "PackagePath": "staticwebassets/uploads/products/681c49d8-b49a-4ec4-b938-9c7b617aee7e.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/73f2d908-4810-4e03-b81b-1d896f8c52bf.jpg",
+      "PackagePath": "staticwebassets/uploads/products/73f2d908-4810-4e03-b81b-1d896f8c52bf.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/7a90d8b2-449e-4222-98d8-d7496cfe6e7a.jpg",
+      "PackagePath": "staticwebassets/uploads/products/7a90d8b2-449e-4222-98d8-d7496cfe6e7a.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/7dcb661b-c2c6-4d83-a13b-e647cae91417.jpg",
+      "PackagePath": "staticwebassets/uploads/products/7dcb661b-c2c6-4d83-a13b-e647cae91417.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/9182e562-02d4-4dcc-bc0c-439e7405760f.jpg",
+      "PackagePath": "staticwebassets/uploads/products/9182e562-02d4-4dcc-bc0c-439e7405760f.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/95eec3aa-e266-462d-a906-8dbfe6906ec7.jpg",
+      "PackagePath": "staticwebassets/uploads/products/95eec3aa-e266-462d-a906-8dbfe6906ec7.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/9b21c9f3-d301-47b9-82a4-24171c529db8.JPG",
+      "PackagePath": "staticwebassets/uploads/products/9b21c9f3-d301-47b9-82a4-24171c529db8.JPG"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/9b83a49b-3430-4995-bd6e-a19faea99572.jpg",
+      "PackagePath": "staticwebassets/uploads/products/9b83a49b-3430-4995-bd6e-a19faea99572.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/9e97dd79-1d38-4d60-bb06-66337b97b3f9.jpg",
+      "PackagePath": "staticwebassets/uploads/products/9e97dd79-1d38-4d60-bb06-66337b97b3f9.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/a7b80bd4-105f-434e-b4e4-2559d899363e.jpg",
+      "PackagePath": "staticwebassets/uploads/products/a7b80bd4-105f-434e-b4e4-2559d899363e.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/afde85f9-4ad1-41ca-a617-c9a1fd6eeeb8.jpg",
+      "PackagePath": "staticwebassets/uploads/products/afde85f9-4ad1-41ca-a617-c9a1fd6eeeb8.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/b5c36f87-8fc1-4473-9c04-200195b67869.jpg",
+      "PackagePath": "staticwebassets/uploads/products/b5c36f87-8fc1-4473-9c04-200195b67869.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/b7f7b706-fade-4c07-b0cd-e0895fceedb8.jpg",
+      "PackagePath": "staticwebassets/uploads/products/b7f7b706-fade-4c07-b0cd-e0895fceedb8.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/b849076a-de2f-45a3-aa8e-a68eb1b21a1c.jpg",
+      "PackagePath": "staticwebassets/uploads/products/b849076a-de2f-45a3-aa8e-a68eb1b21a1c.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/b9589f88-b103-4ab2-a1fa-5dfe9c2c51be.JPG",
+      "PackagePath": "staticwebassets/uploads/products/b9589f88-b103-4ab2-a1fa-5dfe9c2c51be.JPG"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/c3c50bbd-8bb2-46bb-b3a7-80bea9809e37.jpg",
+      "PackagePath": "staticwebassets/uploads/products/c3c50bbd-8bb2-46bb-b3a7-80bea9809e37.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/c5cae8fb-2a8d-46a0-91d5-53eeec533020.jpg",
+      "PackagePath": "staticwebassets/uploads/products/c5cae8fb-2a8d-46a0-91d5-53eeec533020.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/cb03f34f-f148-4a28-8d9c-b18a743ab3e1.jpg",
+      "PackagePath": "staticwebassets/uploads/products/cb03f34f-f148-4a28-8d9c-b18a743ab3e1.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/d119d9de-232d-4334-9ea3-41989d72c552.jpg",
+      "PackagePath": "staticwebassets/uploads/products/d119d9de-232d-4334-9ea3-41989d72c552.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/d29a4ba6-dd55-4fec-baf3-337a1b75fa88.jpg",
+      "PackagePath": "staticwebassets/uploads/products/d29a4ba6-dd55-4fec-baf3-337a1b75fa88.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/d8733efb-5b29-4b02-803c-8ae25981687d.JPG",
+      "PackagePath": "staticwebassets/uploads/products/d8733efb-5b29-4b02-803c-8ae25981687d.JPG"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/d8f70acc-58e9-4364-ad5c-d1cf6e783f41.JPG",
+      "PackagePath": "staticwebassets/uploads/products/d8f70acc-58e9-4364-ad5c-d1cf6e783f41.JPG"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/ddff453e-50c7-4ec3-8df5-932da5422d40.jpg",
+      "PackagePath": "staticwebassets/uploads/products/ddff453e-50c7-4ec3-8df5-932da5422d40.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/e0c77b09-740a-4a57-8a4d-568dd31cd1dc.jpg",
+      "PackagePath": "staticwebassets/uploads/products/e0c77b09-740a-4a57-8a4d-568dd31cd1dc.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/e61ae63c-4f72-418d-a879-99a411d60016.jpg",
+      "PackagePath": "staticwebassets/uploads/products/e61ae63c-4f72-418d-a879-99a411d60016.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/e6b8859b-7cb7-4e5f-abed-aa4368691d73.jpg",
+      "PackagePath": "staticwebassets/uploads/products/e6b8859b-7cb7-4e5f-abed-aa4368691d73.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/f02f3318-05b8-40dc-8fab-2e5e42d58ba5.jpg",
+      "PackagePath": "staticwebassets/uploads/products/f02f3318-05b8-40dc-8fab-2e5e42d58ba5.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/f3e8281b-aad6-4abc-85fc-09bf41f0da8b.jpg",
+      "PackagePath": "staticwebassets/uploads/products/f3e8281b-aad6-4abc-85fc-09bf41f0da8b.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/f9d4125d-6902-4af3-94ec-8e3c50957e78.jpg",
+      "PackagePath": "staticwebassets/uploads/products/f9d4125d-6902-4af3-94ec-8e3c50957e78.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/fcec1096-bbb1-4617-abfa-adf1b0862836.jpg",
+      "PackagePath": "staticwebassets/uploads/products/fcec1096-bbb1-4617-abfa-adf1b0862836.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/products/fe23dc81-f041-4e88-bd2e-516bd3429c2a.jpg",
+      "PackagePath": "staticwebassets/uploads/products/fe23dc81-f041-4e88-bd2e-516bd3429c2a.jpg"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/videos/acı sos b.mp4",
+      "PackagePath": "staticwebassets/uploads/videos/acı sos b.mp4"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/videos/b5721c4b-bee2-4fc1-9a82-58108426e0da.mp4",
+      "PackagePath": "staticwebassets/uploads/videos/b5721c4b-bee2-4fc1-9a82-58108426e0da.mp4"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/videos/baharat.mp4",
+      "PackagePath": "staticwebassets/uploads/videos/baharat.mp4"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/videos/bbq b.mp4",
+      "PackagePath": "staticwebassets/uploads/videos/bbq b.mp4"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/videos/biber reçeli b.mp4",
+      "PackagePath": "staticwebassets/uploads/videos/biber reçeli b.mp4"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/videos/c1e2ad5e-2562-4ac9-98fa-486c6b69e464.mp4",
+      "PackagePath": "staticwebassets/uploads/videos/c1e2ad5e-2562-4ac9-98fa-486c6b69e464.mp4"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/videos/chipotle b.mp4",
+      "PackagePath": "staticwebassets/uploads/videos/chipotle b.mp4"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/videos/d220e7a5-d0d9-497e-86e4-0be984db92b7.mp4",
+      "PackagePath": "staticwebassets/uploads/videos/d220e7a5-d0d9-497e-86e4-0be984db92b7.mp4"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/videos/fb94e7f2-cb1b-43ff-a77d-ba25d5ecbc2b.mp4",
+      "PackagePath": "staticwebassets/uploads/videos/fb94e7f2-cb1b-43ff-a77d-ba25d5ecbc2b.mp4"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/videos/hardal 2 b.mp4",
+      "PackagePath": "staticwebassets/uploads/videos/hardal 2 b.mp4"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/videos/hardal b.mp4",
+      "PackagePath": "staticwebassets/uploads/videos/hardal b.mp4"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/videos/kajun.mp4",
+      "PackagePath": "staticwebassets/uploads/videos/kajun.mp4"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/videos/ketcup b.mp4",
+      "PackagePath": "staticwebassets/uploads/videos/ketcup b.mp4"
+    },
+    {
+      "Id": "/Users/ismailkucuk/Desktop/MyWebApp/wwwroot/uploads/videos/tuz.mp4",
+      "PackagePath": "staticwebassets/uploads/videos/tuz.mp4"
+    },
+    {
+      "Id": "obj/Release/net8.0/staticwebassets/msbuild.MyWebApp.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj/Release/net8.0/staticwebassets/msbuild.build.MyWebApp.props",
+      "PackagePath": "build\\MyWebApp.props"
+    },
+    {
+      "Id": "obj/Release/net8.0/staticwebassets/msbuild.buildMultiTargeting.MyWebApp.props",
+      "PackagePath": "buildMultiTargeting\\MyWebApp.props"
+    },
+    {
+      "Id": "obj/Release/net8.0/staticwebassets/msbuild.buildTransitive.MyWebApp.props",
+      "PackagePath": "buildTransitive\\MyWebApp.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

@@ -1,0 +1,81 @@
+/* Admin Dashboard kartları */
+.dashboard-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Kart başlıkları */
+.dashboard-card .card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffc107;
+}
+
+/* Kart içerik */
+.dashboard-card .card-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Admin başlığı */
+h2.text-warning {
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Mobil uyum */
+@media (max-width: 767px) {
+    .dashboard-card {
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+
+    .dashboard-card .card-text {
+        font-size: 1.25rem;
+    }
+
+    .dashboard-card .card-title {
+        font-size: 0.9rem;
+    }
+
+    h2.text-warning {
+        font-size: 1.4rem;
+        text-align: center;
+    }
+    .sidebar {
+        left: -250px;
+        transition: left 0.3s ease;
+        z-index: 1050;
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    .content {
+        margin-left: 0;
+        transition: margin-left 0.3s ease;
+    }
+
+    .content.shifted {
+        margin-left: 250px;
+    }
+
+}
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    background-color: #1f1f1f;
+    padding-top: 20px;
+    z-index: 1000;
+}

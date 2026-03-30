@@ -1,0 +1,77 @@
+@{
+    ViewData["Title"] = "Doğrulama Kodu";
+}
+
+<h2>Giriş Doğrulama</h2>
+<p>E-posta adresinize gönderilen 6 haneli kodu girin:</p>
+
+<form asp-action="VerifyCode" method="post" id="verifyForm">
+    <div style="display: flex; gap: 10px;">
+        @for (int i = 0; i < 6; i++)
+        {
+            <input type="text" maxlength="1" class="code-input form-control text-center" name="codeBox"
+                style="width: 50px; font-size: 24px;" inputmode="numeric" />
+        }
+    </div>
+
+    <input type="hidden" name="code" id="finalCode" />
+    <br />
+    <button type="submit" class="btn btn-primary">Doğrula</button>
+</form>
+
+@if (ViewBag.CodeError != null)
+{
+    <p class="text-danger">@ViewBag.CodeError</p>
+}
+
+<p id="countdown">Kalan süre: 01:00</p>
+
+<form asp-action="ResendCode" method="post" style="display:none;" id="resendForm">
+    <button type="submit" class="btn btn-link">Tekrar gönder</button>
+</form>
+
+<script>
+    const inputs = document.querySelectorAll('.code-input');
+    const finalCodeInput = document.getElementById('finalCode');
+    const form = document.getElementById('verifyForm');
+
+    inputs[0].focus();
+
+    inputs.forEach((input, index) => {
+        input.addEventListener('input', () => {
+            if (input.value.length === 1 && index < inputs.length - 1) {
+                inputs[index + 1].focus();
+            }
+        });
+
+        input.addEventListener('keydown', (e) => {
+            if (e.key === "Backspace" && input.value === "" && index > 0) {
+                inputs[index - 1].focus();
+            }
+        });
+    });
+
+    form.addEventListener('submit', (e) => {
+        let code = '';
+        inputs.forEach(i => code += i.value);
+        finalCodeInput.value = code;
+    });
+
+    // Countdown timer
+    let remaining = 60;
+    const countdownEl = document.getElementById("countdown");
+    const resendForm = document.getElementById("resendForm");
+
+    const interval = setInterval(() => {
+        remaining--;
+        let minutes = Math.floor(remaining / 60).toString().padStart(2, "0");
+        let seconds = (remaining % 60).toString().padStart(2, "0");
+        countdownEl.textContent = `Kalan süre: ${minutes}:${seconds}`;
+
+        if (remaining <= 0) {
+            clearInterval(interval);
+            countdownEl.textContent = "Kodun süresi doldu.";
+            resendForm.style.display = "block";
+        }
+    }, 1000);
+</script>

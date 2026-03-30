@@ -1,0 +1,119 @@
+@model MyWebApp.Models.ProductDetailViewModel
+@{
+    ViewData["Title"] = "Ürün Detayı";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/product-detail.css" />
+}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6 text-center">
+            <img src="@Model.Product.ImageUrl" class="img-fluid rounded shadow" alt="@Model.Product.Name"
+                style="max-height: 500px; object-fit: contain;" />
+        </div>
+        <div class="col-md-6">
+            <h1 class="fw-bold" style="color:#121212">@Model.Product.Name</h1>
+            <h4 class="text-success">@Model.Product.Price ₺</h4>
+            <p class="text-muted">@Model.Product.Description?.Substring(0, Math.Min(Model.Product.Description.Length,
+                                200))...</p>
+
+            <form method="post" asp-action="AddToCart" asp-controller="Cart" class="mt-3">
+                <input type="hidden" name="productId" value="@Model.Product.Id" />
+
+
+                @if (Model.Product.Stock == 0)
+                {
+                    <button class="btn btn-danger mt-3 w-100" disabled>Stokta Yok</button>
+                }
+                else
+                {
+                    <button type="submit" class="btn btn-dark mt-3 w-100">🛒 Sepete Ekle</button>
+                }
+            </form>
+
+            <a href="/home" class="btn btn-outline-dark mt-3">← Alışverişe Devam Et</a>
+        </div>
+    </div>
+
+    <hr class="my-5 border-secondary" />
+
+    <div class="row">
+        <div class="col-12">
+            <ul class="nav nav-tabs" id="productTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="desc-tab" data-bs-toggle="tab" data-bs-target="#desc"
+                        type="button" role="tab" aria-controls="desc" aria-selected="true">
+                        Ürün İçeriği
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="usage-tab" data-bs-toggle="tab" data-bs-target="#usage" type="button"
+                        role="tab" aria-controls="usage" aria-selected="false">
+                        Kullanım Önerileri
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content p-4 border border-top-0 bg-light text-dark" id="productTabContent">
+                <div class="tab-pane fade show active" id="desc" role="tabpanel" aria-labelledby="desc-tab">
+                    <p>@Model.Product.Product_Content</p>
+                    <p class="fw-semibold">Ürün Gramajı: @Model.Product.Weight</p>
+                </div>
+                <div class="tab-pane fade" id="usage" role="tabpanel" aria-labelledby="usage-tab">
+                    <p>@Model.Product.Usage</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="other-products-wrapper">
+    <button class="scroll-btn scroll-btn-left">&lt;</button>
+
+    <div class="other-products-scroll" id="otherProductsScroll">
+        @foreach (var product in Model.OtherProducts)
+        {
+            <div class="product-card">
+                <a href="/Home/ProductDetail/@product.Id" class="product-card-link" style="text-decoration: none;">
+                    <div class="image-wrapper">
+                        <img src="@product.ImageUrl" alt="@product.Name" />
+                    </div>
+                </a>
+                <div class="product-info">
+                    <h3 class="product-name">@product.Name</h3>
+
+                    @if (product.Stock == 0)
+                    {
+                        <button class="btn-out-of-stock" disabled>Stokta Yok</button>
+                    }
+                    else
+                    {
+                        <p class="product-price">@product.Price ₺</p>
+                        <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                            <input type="hidden" name="productId" value="@product.Id" />
+                            <button type="submit" class="btn btn-add-to-cart">🛒 Sepete Ekle</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+    <button class="scroll-btn scroll-btn-right">&gt;</button>
+</div>
+
+<script>
+    const scrollContainer = document.getElementById('otherProductsScroll');
+    const btnLeft = document.querySelector('.scroll-btn-left');
+    const btnRight = document.querySelector('.scroll-btn-right');
+    const scrollAmount = 300;
+
+    btnLeft.addEventListener('click', () => {
+        scrollContainer.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+    });
+
+    btnRight.addEventListener('click', () => {
+        scrollContainer.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    });
+</script>

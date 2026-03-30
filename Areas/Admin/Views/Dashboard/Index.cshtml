@@ -1,0 +1,148 @@
+@model MyWebApp.ViewModels.AdminDashboardViewModel
+
+<div class="container mt-4">
+    <h2 class="text-warning mb-4">Admin Dashboard</h2>
+
+    <!-- FILTRELEME -->
+    <form method="get" class="row g-2 mb-4">
+        <div class="col-md-3">
+            <select name="filter" class="form-select" onchange="toggleDateInputs(this.value)">
+                <option value="daily" selected="@(Model.SelectedFilter == "daily")">Bugün</option>
+                <option value="weekly" selected="@(Model.SelectedFilter == "weekly")">Bu Hafta</option>
+                <option value="monthly" selected="@(Model.SelectedFilter == "monthly")">Bu Ay</option>
+                <option value="yearly" selected="@(Model.SelectedFilter == "yearly")">Bu Yıl</option>
+                <option value="range" selected="@(Model.SelectedFilter == "range")">Tarih Aralığı</option>
+            </select>
+        </div>
+
+        <div class="col-md-3 date-range-group" style="display: none;">
+            <input type="date" name="startDate" class="form-control" disabled />
+        </div>
+        <div class="col-md-3 date-range-group" style="display: none;">
+            <input type="date" name="endDate" class="form-control" disabled />
+        </div>
+
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary w-100">Filtrele</button>
+        </div>
+    </form>
+
+    <!-- KARTLAR (FİLTRELENMİŞ) -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-dark text-white mb-3">
+                <div class="card-body">
+                    <h5> Ürün Adedi</h5>
+                    <p class="fs-3">
+                        @Model.TotalProducts
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-dark text-white mb-3">
+                <div class="card-body">
+                    <h5> Sipariş</h5>
+                    <p class="fs-3">@Model.FilteredOrders.Count</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-dark text-white mb-3">
+                <div class="card-body">
+                    <h5>Kullanıcı Sayısı</h5>
+                    <p class="fs-3">
+                        @Model.TotalUsers
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-dark text-white mb-3">
+                <div class="card-body">
+                    <h5>Toplam Tutar</h5>
+                    <p class="fs-3">
+                        ₺@Model.FilteredOrders.Sum(o => o.TotalAmount).ToString("N2")
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SİPARİŞ LİSTESİ -->
+    <h4 class="mt-4">📦 Filtrelenmiş Siparişler</h4>
+
+    @if (Model.FilteredOrders.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle shadow-sm border rounded">
+                <thead class="table-dark text-center">
+                    <tr>
+                        <th>#</th>
+                        <th>Kullanıcı</th>
+                        <th>Tarih</th>
+                        <th>Tutar</th>
+                        <th>Durum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model.FilteredOrders)
+                    {
+                        <tr>
+                            <td class="text-center fw-bold">#@order.Id</td>
+                            <td>@(order.User?.FullName ?? "<em>Misafir</em>")</td>
+                            <td>@order.OrderDate.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td class="text-success fw-semibold">@order.TotalAmount.ToString("C2")</td>
+                            <td>
+                                @switch (order.Status)
+                                {
+                                    case "Hazırlanıyor":
+                                        <span class="badge bg-warning text-dark">Hazırlanıyor</span>
+                                        break;
+                                    case "Kargoya Verildi":
+                                        <span class="badge bg-info text-dark">Kargoda</span>
+                                        break;
+                                    case "Teslim Edildi":
+                                        <span class="badge bg-success">Teslim Edildi</span>
+                                        break;
+                                    case "İptal Edildi":
+                                        <span class="badge bg-danger">İptal Edildi</span>
+                                        break;
+                                    default:
+                                        <span class="badge bg-secondary">Bilinmiyor</span>
+                                        break;
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            Bu tarih aralığında sipariş bulunamadı.
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function toggleDateInputs(value) {
+            const rangeGroups = document.querySelectorAll('.date-range-group');
+            const isRange = value === 'range';
+
+            rangeGroups.forEach(group => {
+                group.style.display = isRange ? 'block' : 'none';
+                const input = group.querySelector('input');
+                if (input) input.disabled = !isRange;
+            });
+        }
+
+        // Sayfa açıldığında seçilen filtreye göre ayarla
+        document.addEventListener("DOMContentLoaded", function () {
+            toggleDateInputs('@Model.SelectedFilter');
+        });
+    </script>
+}

@@ -1,0 +1,108 @@
+@model List<MyWebApp.Models.Product>
+
+<form method="get" asp-controller="Home" asp-action="Product" class="filter-form mb-3">
+  <div class="d-flex justify-content-end align-items-end gap-3">
+    <div class="col-md-3">
+      <div class="form-floating">
+        <select name="category" class="form-select bg-dark text-white border-0 mb-4" id="categorySelect"
+          onchange="this.form.submit()">
+          <option value="" selected>Kategori Seçin</option>
+          <option value="Sos">Soslar</option>
+          <option value="Baharat">Baharatlar</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</form>
+
+
+
+
+
+<!-- ÜRÜN LİSTESİ -->
+<div class="product-grid">
+  @foreach (var product in Model)
+  {
+    <div class="product-card">
+      <a href="/Home/ProductDetail/@product.Id" class="product-card-link">
+        <div class="product-media">
+          <img src="@product.ImageUrl" alt="@product.Name" class="product-image" />
+
+          @if (!string.IsNullOrEmpty(product.VideoUrl))
+          {
+            <video class="product-video" muted loop playsinline preload="metadata">
+              <source src="@Url.Content(product.VideoUrl)" type="video/mp4" />
+              Tarayıcınız video öğesini desteklemiyor.
+            </video>
+          }
+        </div>
+      </a>
+
+      <h3 class="product-name">@product.Name</h3>
+
+      @if (product.Stock == 0)
+      {
+        <button class="btn btn-danger out-of-stock-button" disabled>Stokta Yok</button>
+      }
+      else
+      {
+        <div class="product-bottom">
+          <form asp-controller="Cart" asp-action="AddToCart" method="post" class="d-inline-block">
+            <input type="hidden" name="productId" value="@product.Id" />
+            <button class="btn btn-primary d-flex justify-content-between align-items-center gap-2">
+              <span>@product.Price ₺</span>
+              <i class="bi bi-cart-plus"></i>
+            </button>
+          </form>
+        </div>
+      }
+    </div>
+  }
+</div>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const isMobile = window.innerWidth <= 768;
+
+    document.querySelectorAll('.product-media').forEach(media => {
+      const video = media.querySelector('video');
+      if (!video) return;
+
+      if (isMobile) {
+        let isPlaying = false;
+
+        media.addEventListener('touchstart', () => {
+          if (!isPlaying) {
+            video.play().catch(() => { });
+            isPlaying = true;
+          }
+        });
+
+        media.addEventListener('touchend', () => {
+          if (isPlaying) {
+            video.pause();
+            video.currentTime = 0;
+            isPlaying = false;
+          }
+        });
+
+        media.addEventListener('touchcancel', () => {
+          if (isPlaying) {
+            video.pause();
+            video.currentTime = 0;
+            isPlaying = false;
+          }
+        });
+      } else {
+        // Masaüstü için hover
+        media.addEventListener('mouseenter', () => {
+          video.play().catch(() => { });
+        });
+
+        media.addEventListener('mouseleave', () => {
+          video.pause();
+          video.currentTime = 0;
+        });
+      }
+    });
+  });
+</script>

@@ -1,0 +1,46 @@
+## [Visual Studio / .NET Core / WebAPI / MVC]
+
+# Derleme çıktıları (Build outputs)
+[Bb]in/
+[Obj]/
+[Log]/
+
+# Visual Studio dosyaları
+.vs/
+*.user
+*.userosscache
+*.sln.doccache
+
+# Proje araçları ve paketleri
+.librarymanager/
+.vs-code/
+.vscode/
+lib/
+node_modules/
+dist/
+
+# .NET Core dosyaları
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Yayınlama (Publish) klasörleri
+publish/
+*.publishsettings
+
+# Veritabanı ve yerel ayarlar
+*.db
+*.sqlite
+appsettings.Development.json
+appsettings.Local.json
+
+# Test çıktıları
+TestResults/
+*.trx
+*.coveragerecord
+
+# İşletim sistemi dosyaları
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
